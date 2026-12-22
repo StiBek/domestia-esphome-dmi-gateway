@@ -1,0 +1,10 @@
+# Network through the RJ45 of the WT32-ETH01. Recommended in a distribution cabinet: no trouble with poor WiFi range.
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16              # switches the 50 MHz clock of the Ethernet chip

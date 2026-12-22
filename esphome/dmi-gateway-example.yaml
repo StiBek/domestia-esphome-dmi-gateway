@@ -1,0 +1,70 @@
+# Example for any installation: no names or tables, everything is learned.
+# After learning: in Home Assistant, enable the outputs shown by "Learned outputs" and give them a name.
+esphome:
+  name: dmi-gateway
+  friendly_name: DMI
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: {type: local, path: components}
+
+# Network: pick one line. Ethernet (cable) is recommended; WiFi works without a cable; or both (Ethernet, WiFi as backup).
+packages:
+  network: !include network/ethernet.yaml
+  # network: !include network/wifi.yaml
+  # network: !include network/ethernet-and-wifi.yaml
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  homeassistant_services: true
+  actions:
+    - action: press
+      variables: {code: int, duration_ms: int}
+      then:
+        - lambda: id(dmi_bus).press(code, duration_ms);
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+status_led:
+  pin: GPIO32
+
+uart:
+  id: rs485
+  rx_pin: GPIO5
+  baud_rate: 38400
+  rx_buffer_size: 1024
+
+dmi:
+  id: dmi_bus
+  uart_id: rs485
+  # output_count: 64            # number of "Output N" switches (default 64, disabled by default in HA)
+  transmit: {name: Transmit allowed}
+  learning: {name: Learning mode}
+  clear_learning: {name: Clear learning table}
+  learning_status: {name: Learning status}
+  learned_outputs: {name: Learned outputs}
+  known_buttons: {name: Known buttons}
+  slots_per_frame: {name: Slots per frame}
+  frame_duration: {name: Frame duration}
+  bus_voltage: {name: Bus voltage low}
+  bus_active: {name: Button bus}
+  rs485_active: {name: Module bus RS485}
+  last_button: {name: Last button}
+  last_transmission: {name: Last transmission}
+  on_button:
+    - homeassistant.event:
+        event: esphome.dmi_button
+        data_template: {code: "{{ code }}", press: "{{ press }}", duration_ms: "{{ duration_ms }}"}
+        variables:
+          code: !lambda return code;
+          press: !lambda return press;
+          duration_ms: !lambda return duration_ms;

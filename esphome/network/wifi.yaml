@@ -1,0 +1,16 @@
+# Network through WiFi, without a network cable. You choose the WiFi network without compiling:
+#  - when flashing for the first time with a web installer (Improv over USB), or
+#  - through the hotspot "DMI-gateway" (password: ap_password in secrets.yaml): connect and open http://192.168.4.1.
+# If you compile yourself, you may also add `networks:` with ssid and password.
+# Range: the antenna of the WT32 sits above the gateway board; in a metal cabinet it may disappoint.
+wifi:
+  ap:
+    ssid: DMI-gateway
+    password: !secret ap_password
+captive_portal:
+improv_serial:
+
+output:
+  - platform: gpio
+    id: ethernet_clock
+    pin: GPIO16                  # Ethernet chip not used: its 50 MHz clock stays off (less power and interference)

@@ -1,0 +1,13 @@
+# Ethernet as the main connection, WiFi as backup when the cable drops out. Setting up WiFi: see wifi.yaml.
+packages:
+  ethernet: !include ethernet.yaml
+
+wifi:
+  ap:
+    ssid: DMI-gateway
+    password: !secret ap_password
+captive_portal:
+improv_serial:
+
+network:
+  priority: [ethernet, wifi]
