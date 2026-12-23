@@ -55,9 +55,8 @@ The gateway is a board carrying a WT32-ETH01 (ESP32 with Ethernet) and runs [ESP
 ## 3. Putting the firmware on the WT32
 
 > [!TIP]
-> **Did your board come with the firmware installed? Skip this chapter** and go to [Wiring](#4-wiring). Only for WiFi, do step 3.3 first.
-> Keep any key or password that came with the board: you need it for Home Assistant and for updates. This chapter is for a new or replaced
-> WT32, or if you want to change the firmware.
+> **Did your board come with the firmware installed? Skip this chapter** and go to [Wiring](#4-wiring). For WiFi, come back to step 3.3 once
+> the board is wired and the cover plate is on. This chapter is for a new or replaced WT32, or if you want your own configuration.
 
 Do this on the workbench, with the WT32 **off the gateway board**.
 
@@ -116,10 +115,13 @@ also has a TXD and an RXD pin. That is a different serial port: flashing does no
 
 ### 3.3 Set up WiFi (only with `wifi.yaml` or `ethernet-and-wifi.yaml`)
 - If web.esphome.io offers **Configure Wi-Fi** after flashing (Improv), choose your network there.
-- Otherwise, connect a phone or laptop to the hotspot **DMI-gateway** (password: `ap_password`, or the one that came with the board). A page opens; if not, browse to
+- Otherwise, connect a phone or laptop to the hotspot **DMI-gateway** (password: `ap_password`; no password on a supplied board). A page opens; if not, browse to
   http://192.168.4.1. Choose your network and enter its password.
 
-Set up WiFi on the workbench: once installed, the WT32 sits behind the cover plate.
+If you flashed the WT32 yourself, set up WiFi on the workbench: once installed, it sits behind the cover plate.
+
+**Supplied board:** the hotspot appears after switching on and disappears once a WiFi network is set, or after 30 minutes. Too late? Switch the
+power off and on. The hotspot does not come back by itself if your WiFi changes: see [Starting again from scratch](#53-supplied-board-key-reset-and-updates).
 
 ## 4. Wiring
 
@@ -160,12 +162,16 @@ On the board the terminals are in this order, from left to right: J1 `N L`, J3 `
 
 ## 5. Adding it to Home Assistant
 
+### 5.1 Adding the gateway
 1. Home Assistant usually finds the gateway by itself: under **Settings → Devices & services**, **DMI** (ESPHome) appears as a
    discovered device. Click **Configure**.
-2. If not: **Add integration → ESPHome**, host `dmi-gateway.local` (or the IP address from your router), port `6053`.
-3. If Home Assistant asks for the **encryption key**: enter the value of `api_key` from step 3.1, or the key that came with the board.
-4. Optionally choose an area. The device is called **DMI**.
+2. If not: **Add integration → ESPHome**, host `dmi-gateway.local` (or the IP address from your router), port `6053`. On a supplied board the
+   name ends in a short code: use the IP address.
+3. If Home Assistant asks for the **encryption key**: enter the value of `api_key` from step 3.1. A supplied board has no key yet: Home Assistant
+   sets one itself (see 5.3).
+4. Optionally choose an area. The device is called **DMI**, on a supplied board followed by the short code.
 
+### 5.2 Entities
 You get these entities (names as in the example configuration):
 
 | Entity | What |
@@ -177,6 +183,15 @@ You get these entities (names as in the example configuration):
 | **Transmit allowed** | Master switch for switching from HA. Off by default. |
 | **Last transmission** | Result of the last transmitted press, e.g. `code 14: 5/5 frames seen, 27 mA`. |
 | **Output 1 … Output 64** | One switch per output. Disabled by default; you enable only the learned ones. |
+
+### 5.3 Supplied board: key, reset and updates
+The firmware on a supplied board contains no keys or passwords.
+- **Add it within 30 minutes after switching on.** Home Assistant then sets an encryption key that only your installation knows. Too late? Switch the
+  power off and on and try again.
+- **Starting again from scratch** (new Home Assistant, new owner, other WiFi network): switch the power off and on 5 times in a row, each time within
+  10 seconds. This erases the key, the WiFi network and everything that was learned.
+- **Updates have no password.** Anyone in your home network could install other firmware on the gateway. To close that, install your own
+  configuration (step 3.1) over the network with `esphome run dmi-gateway.yaml --device <IP address>`. Home Assistant then asks for the new key.
 
 ## 6. Commissioning: check and learn
 
@@ -282,9 +297,10 @@ If your device has a different name than `dmi-gateway`, the action name changes 
 | Switch in HA does nothing | **Transmit allowed** is off, the output has not been learned, or the button was never pressed by hand. |
 | **Last transmission**: `(too few!)` or `failed` | The bus was busy or the current source is not working properly. Try again. If it persists, check J2. |
 | Status LED keeps blinking | No connection to the network or to Home Assistant. Check the cable or the WiFi setup, and the encryption key in HA. |
+| Supplied board: Home Assistant does not find it or cannot connect | More than 30 minutes since switching on: switch the power off and on. Was it linked to another Home Assistant before? Start again from scratch (5.3). |
 | Weak WiFi | The distribution board is made of metal. Use Ethernet, or keep the antenna end clear of wires. |
 
-**Updates** go over the network: Device Builder → **Install → Wirelessly**. The learned table is kept.
+**Updates** go over the network: Device Builder → **Install → Wirelessly** (supplied board: see 5.3). The learned table is kept.
 
 ## 9. Limitations
 - **On/off outputs** only. Dimmers and shutters are not learned.

@@ -29,6 +29,7 @@ without reprogramming the controller. A small DIN-rail board with a WT32-ETH01 (
 | Reading presses and light states, emulating presses | Runs on one real installation (controller DMC-012-002, board v0.2, Ethernet) |
 | Generic firmware with learning mode (this repository) | Builds; learning checked against a recording. **Not yet tested on a real bus** |
 | WiFi | Not yet tested on a real bus |
+| Firmware for supplied boards (`dmi-gateway-supplied-*.yaml`) | Builds, contains no keys or passwords. **Not yet tested on hardware** |
 | Hardware design | **Not published yet.** This repository contains the firmware and the manual |
 | Other controllers, dimmers, shutters | Unknown / not supported |
 
@@ -40,12 +41,12 @@ Read the **[manual](manual/README.md)**: safety, flashing, wiring, Home Assistan
 
 | Folder | Contents | Licence |
 |---|---|---|
-| [`esphome/`](esphome) | ESPHome component `dmi`, example configuration, network packages | GPL-3.0-or-later |
+| [`esphome/`](esphome) | ESPHome component `dmi`, example configuration, firmware for supplied boards, network packages | GPL-3.0-or-later |
 | [`manual/`](manual) | User manual and wiring diagram | CC BY-SA 4.0 |
 
 **Interested in the board?** I supply it with the WT32-ETH01 and with the firmware already installed, so you do not have to flash anything to get started.
 It is an experimental board, and the design files are not public for now. Would you like to test? Mail
-[dmi2esphome@gmail.com](mailto:dmi2esphome@gmail.com) with your controller type.
+[dmi2esphome@gmail.com](mailto:dmi2esphome@gmail.com) with your controller type, and say whether you will use a network cable (recommended) or WiFi.
 
 ## Is this the right project for you?
 If your controller is reachable over your **network**, first look at the integrations that talk to it directly. They need no extra hardware, and several

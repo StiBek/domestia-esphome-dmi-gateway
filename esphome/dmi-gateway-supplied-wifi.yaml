@@ -1,0 +1,16 @@
+# Firmware for a supplied board on WiFi. Setting up: connect a phone to the open hotspot "DMI-gateway" and open http://192.168.4.1.
+# The hotspot is only there until a WiFi network is set, and at most 30 minutes after switching on (see provisioning).
+packages:
+  gateway: !include dmi-gateway-supplied.yaml
+
+wifi:
+  ap:
+    ssid: DMI-gateway
+    ap_timeout: 0s               # never open the hotspot again when the WiFi drops out: it has no password
+captive_portal:
+improv_serial:
+
+output:
+  - platform: gpio
+    id: ethernet_clock
+    pin: GPIO16                  # Ethernet chip not used: its 50 MHz clock stays off (less power and interference)

@@ -1,0 +1,4 @@
+# Firmware for a supplied board with a network cable. WiFi stays off: no hotspot.
+packages:
+  gateway: !include dmi-gateway-supplied.yaml
+  network: !include network/ethernet.yaml
