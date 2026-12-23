@@ -43,16 +43,21 @@ The gateway is a board carrying a WT32-ETH01 (ESP32 with Ethernet) and runs [ESP
 
 | What | Notes |
 |---|---|
-| DMI gateway board | An experimental board. The design files are not published yet. |
-| WT32-ETH01 | Not the ETH02. The module plugs into the two headers on the board. |
+| DMI gateway board | An experimental board, supplied with the WT32 and the firmware already installed. The design files are not published yet. |
+| WT32-ETH01 | Comes with the board. Replacing it? Not the ETH02. The module plugs into the two headers on the board. |
 | Camdenboss CIME/M DIN-rail holder | The board (121.25 × 72 × 1.6 mm) slides into its grooves. |
-| USB-TTL adapter with **3.3 V logic** and a **5 V** supply pin | Only for the first flash: the WT32 has no USB port. |
+| USB-TTL adapter with **3.3 V logic** and a **5 V** supply pin | Only to flash a WT32 yourself (chapter 3): it has no USB port. |
 | Network cable, or WiFi | Ethernet is recommended in a metal distribution board. |
 | Home Assistant | With the ESPHome integration (included by default). |
-| ESPHome 2026.11 or newer | The *ESPHome Device Builder* (Home Assistant add-on) or `pip install esphome` on a computer. |
+| ESPHome 2026.11 or newer | Only to build or update the firmware yourself: the *ESPHome Device Builder* (Home Assistant add-on) or `pip install esphome` on a computer. |
 | Multimeter | To check the polarity of the DMI bus. |
 
 ## 3. Putting the firmware on the WT32
+
+> [!TIP]
+> **Did your board come with the firmware installed? Skip this chapter** and go to [Wiring](#4-wiring). Only for WiFi, do step 3.3 first.
+> Keep any key or password that came with the board: you need it for Home Assistant and for updates. This chapter is for a new or replaced
+> WT32, or if you want to change the firmware.
 
 Do this on the workbench, with the WT32 **off the gateway board**.
 
@@ -111,7 +116,7 @@ also has a TXD and an RXD pin. That is a different serial port: flashing does no
 
 ### 3.3 Set up WiFi (only with `wifi.yaml` or `ethernet-and-wifi.yaml`)
 - If web.esphome.io offers **Configure Wi-Fi** after flashing (Improv), choose your network there.
-- Otherwise, connect a phone or laptop to the hotspot **DMI-gateway** (password: `ap_password`). A page opens; if not, browse to
+- Otherwise, connect a phone or laptop to the hotspot **DMI-gateway** (password: `ap_password`, or the one that came with the board). A page opens; if not, browse to
   http://192.168.4.1. Choose your network and enter its password.
 
 Set up WiFi on the workbench: once installed, the WT32 sits behind the cover plate.
@@ -158,7 +163,7 @@ On the board the terminals are in this order, from left to right: J1 `N L`, J3 `
 1. Home Assistant usually finds the gateway by itself: under **Settings → Devices & services**, **DMI** (ESPHome) appears as a
    discovered device. Click **Configure**.
 2. If not: **Add integration → ESPHome**, host `dmi-gateway.local` (or the IP address from your router), port `6053`.
-3. Enter the **encryption key**: the value of `api_key` from step 3.1.
+3. If Home Assistant asks for the **encryption key**: enter the value of `api_key` from step 3.1, or the key that came with the board.
 4. Optionally choose an area. The device is called **DMI**.
 
 You get these entities (names as in the example configuration):

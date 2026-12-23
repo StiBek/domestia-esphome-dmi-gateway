@@ -19,6 +19,10 @@ without reprogramming the controller. A small DIN-rail board with a WT32-ETH01 (
 - **The controller stays in charge.** Wall buttons keep switching the lights directly, also when Home Assistant is down. The button loop does run
   through the board; by design it also passes through when the board has no power, but that has not been tested separately.
 
+![The gateway in a distribution cabinet, above a Domestia controller](images/cabinet.jpg)
+
+*The gateway (top right) above a Domestia DMC-012-002. The cabinet was opened for the photo: 230 V~ inside, for qualified persons only.*
+
 ## Status
 | Part | Status |
 |---|---|
@@ -39,8 +43,9 @@ Read the **[manual](manual/README.md)**: safety, flashing, wiring, Home Assistan
 | [`esphome/`](esphome) | ESPHome component `dmi`, example configuration, network packages | GPL-3.0-or-later |
 | [`manual/`](manual) | User manual and wiring diagram | CC BY-SA 4.0 |
 
-**Interested in the board?** The design files are not public for now. Would you like to test? Mail [dmi2esphome@gmail.com](mailto:dmi2esphome@gmail.com) with your
-controller type.
+**Interested in the board?** I supply it with the WT32-ETH01 and with the firmware already installed, so you do not have to flash anything to get started.
+It is an experimental board, and the design files are not public for now. Would you like to test? Mail
+[dmi2esphome@gmail.com](mailto:dmi2esphome@gmail.com) with your controller type.
 
 ## Is this the right project for you?
 If your controller is reachable over your **network**, first look at the integrations that talk to it directly. They need no extra hardware, and several
